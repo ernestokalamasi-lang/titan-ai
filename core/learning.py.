@@ -1,0 +1,26 @@
+
+class TitanLearning:
+
+    def __init__(self, memory, evaluator):
+        self.memory = memory
+        self.evaluator = evaluator
+
+    def learn(self, experiment):
+        result = self.evaluator.evaluate(experiment)
+
+        lesson = {
+            "experiment": experiment,
+            "score": result["score"],
+            "lesson": (
+                "Successful strategy"
+                if result["passed"]
+                else "Strategy needs improvement"
+            )
+        }
+
+        self.memory.save(lesson)
+        return lesson
+
+
+if __name__ == "__main__":
+    print("TITAN Learning Engine initialized")
